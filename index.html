@@ -75,7 +75,7 @@ button{font:inherit}
 #final{position:absolute;inset:0;background:var(--mag);z-index:80;display:grid;place-items:center;text-align:center;opacity:0;pointer-events:none;padding:16px}
 #final h2{font-size:clamp(40px,7.4vw,120px);color:var(--blush);line-height:1.14}
 #final h2 span{display:block}
-@media(max-width:759px){#hA{bottom:auto;top:76px}#hB{top:76px;translate:none}.hl{font-size:clamp(36px,11vw,56px)}#about,#yt{display:none}.bub{top:-4px;left:calc(100% + 8px);font-size:18px}#hA .bub{left:auto;right:-8px;top:-2px}.av img,.av b{width:34px;height:34px}}
+@media(max-width:759px){#hA{bottom:auto;top:76px}#hB{top:76px;translate:none}.hl{font-size:clamp(32px,10vw,52px)}#about,#yt{display:none}.bub{top:-4px;left:calc(100% + 8px);font-size:18px}#hA .bub{left:auto;right:-8px;top:-2px}.av img,.av b{width:34px;height:34px}}
 </style>
 <section id="story" aria-label="Videa">
   <div id="stage">
@@ -238,8 +238,8 @@ let vw,vh,W,H,G,T,L,mob;
 
 function size(){
   vw=stage.clientWidth;vh=stage.clientHeight;mob=vw<760;
-  H=mob?Math.min(vh*.5,520):Math.min(vh*.64,680);W=H*9/16;G=mob?12:22;
-  T=mob?vh*.4:(vh-H)/2;L=mob?16:vw*.36;
+  H=mob?Math.min(vh*.58,(vw-88)*16/9,560):Math.min(vh*.64,680);W=H*9/16;G=mob?14:22;
+  T=mob?Math.max(vh-H-46,vh*.33):(vh-H)/2;L=mob?-1e9:vw*.36;
   story.style.height=(vh*(mob?5:6))+'px';
   [...cards,g1,g2].forEach(c=>{c.style.width=W+'px';c.style.height=H+'px';c.style.top=T+'px'});
   draw();
@@ -253,9 +253,10 @@ function draw(){
     let x=S+i*(W+G),sc=1,rot=0,op=1,z=10+i;
     if(i>0)x+=(1-a)*vw*.75;
     if(x<L){const k=(L-x)/(W+G);x=L-Math.min(k,3)*14;sc=1-Math.min(k,3)*.05;op=k>2?cl(3-k):1}
-    else if(!reduce){rot=-cl((x-vw*.55)/(vw*.45))*38}
+    else if(!reduce&&!mob){rot=-cl((x-vw*.55)/(vw*.45))*38}
+    else if(mob){const dc=Math.abs(x+W/2-vw/2)/(W+G);sc=1-Math.min(dc,1)*.08}
     if(i===n-1&&d>0){
-      const e=ez(seg(d,0,.45)),cov=Math.max(vw/W,vh/H)*1.15;
+      const e=ez(seg(d,0,.45)),cy=T+H/2,cov=Math.max(vw/W,2*Math.max(cy,vh-cy)/H)*1.12;
       sc=1+(cov-1)*e;z=70;c.style.borderRadius=(18*(1-e))+'px';
       c.querySelector('.in').style.opacity=1-seg(d,0,.2);
     }else if(i===n-1){c.style.borderRadius='';c.querySelector('.in').style.opacity=1}
