@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matěj Kuracina portfolio</title>
+<meta name="claude:search" content="Barevné jednostránkové video portfolio kameramana, střihače a hudebního producenta. Otevírá se animovaným logem, pak při scrollu vyjíždějí vertikální videa do strany, pozadí mění barvu a poslední karta se roztáhne přes celou obrazovku. Dále YouTube videa, přehrávač beatů, zmínka o vlastní appce a kontakt. Styl kreativní agentury, úzké tučné verzálky, plné barevné plochy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Foudre-style scroll story: blush hero → 9:16 video cards slide sideways, bg follows card colour → last card fills screen */
+:root{color-scheme:light;--ink:#141414;--blush:#fdf1f1;--mag:#c8177a;--pink:#ec8fc0;--lp:#f4b6d2;--blue:#2b7bb5;--must:#d8981c;--disp:"Anton",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blush);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.98;margin:0}
+a{color:inherit}
+.logo{display:block;background:currentColor;-webkit-mask:url(m/logo.png) center/contain no-repeat;mask:url(m/logo.png) center/contain no-repeat}
+.band{padding-block:clamp(56px,9vw,120px);padding-inline:max(4vw,16px)}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;animation:out .5s ease 1.6s forwards}
+#intro .logo{width:min(38vw,170px);aspect-ratio:1;color:#fff;animation:rev 1s cubic-bezier(.7,0,.2,1) .1s both}
+@keyframes rev{from{clip-path:circle(0% at 50% 50%);transform:scale(.8) rotate(-25deg)}to{clip-path:circle(72% at 50% 50%);transform:none}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+.nb{position:fixed;top:14px;z-index:70;width:46px;height:46px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:var(--mag);text-decoration:none}
+.nb .logo{width:24px;height:24px}
+.nb svg{width:20px;height:20px}
+</style>
+<div id="intro" aria-hidden="true"><span class="logo"></span></div>
+<a class="nb" href="#story" style="left:max(2vw,14px)" aria-label="Nahoru"><span class="logo"></span></a>
+<a class="nb" href="#kontakt" style="right:max(2vw,14px)" aria-label="Kontakt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .7-.2 1z"/></svg></a>
+
+<!-- SCROLL STORY -->
+<style>
+#story{position:relative;height:700vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--blush);perspective:1500px}
+.card{position:absolute;left:0;border-radius:18px;overflow:hidden;background:#ddd;transform-origin:50% 50%;will-change:transform;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.card video,.card img{width:100%;height:100%;object-fit:cover;display:block}
+.vid{cursor:pointer}.wide .vid{position:relative}
+.snd{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--mag);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.snd svg{width:20px;height:20px}
+.snd .on1{display:none}.snd.on{background:var(--mag);color:#fff}.snd.on .on1{display:block}.snd.on .off1{display:none}
+.tags{position:absolute;right:10px;bottom:14px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.tags span{background:#fff;color:var(--mag);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.end{background:var(--mag);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:none}
+.end h3{font-size:clamp(34px,4vw,54px)}
+.end a{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 20px;border-radius:10px;background:var(--pink);color:#fff;font-weight:800;text-decoration:none}
+.ghost{position:absolute;left:0;border-radius:18px;overflow:hidden;background:#ece4e4;opacity:.9}
+.ghost img{width:100%;height:100%;object-fit:cover;opacity:.55;display:block}
+.hl{position:absolute;left:max(2.6vw,16px);z-index:40;font-size:clamp(42px,4.7vw,76px);pointer-events:none}
+#hA{bottom:20vh}
+#hA .m{color:var(--mag)}#hA .l{color:var(--lp)}
+#hB{top:50%;color:#fff;translate:0 -50%}
+.bub{position:absolute;top:-72px;left:62%;background:#fbe3ec;border-radius:14px;padding:6px 10px;font:24px/1 system-ui;rotate:-6deg;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.bub::after{content:"";position:absolute;left:12px;bottom:-9px;border-top:10px solid #fbe3ec;border-right:12px solid transparent}
+.av{display:flex;margin-top:14px;pointer-events:auto}
+.av img,.av b{width:42px;height:42px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-right:-6px;background:var(--mag)}
+.av b{display:grid;place-items:center;color:#fff;font:600 14px Inter}
+#about{position:absolute;right:max(2.6vw,16px);top:50%;translate:0 -50%;width:min(24vw,310px);color:var(--mag);font-size:14px;line-height:1.45;z-index:40}
+#about strong{display:block;margin-bottom:10px;font-weight:800}
+#yt{position:absolute;right:max(2vw,14px);bottom:max(2vw,14px);width:min(25vw,320px);background:var(--blue);color:#fff;border-radius:14px;padding:10px;display:grid;grid-template-columns:42% minmax(0,1fr);gap:12px;z-index:40;text-decoration:none}
+#yt img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+#yt small{font-size:12px;opacity:.85}
+#yt h3{font-size:24px;margin:2px 0 10px}
+#yt span{display:inline-flex;min-height:36px;align-items:center;padding:0 14px;background:var(--mag);border-radius:8px;font-size:13px;font-weight:800}
+.lab{position:absolute;left:max(2.6vw,16px);bottom:16px;font-size:13px;text-decoration:underline;z-index:40;text-transform:uppercase}
+#final{position:absolute;inset:0;background:var(--mag);z-index:80;display:grid;place-items:center;text-align:center;opacity:0;pointer-events:none;padding:16px}
+#final h2{font-size:clamp(40px,7.4vw,120px);color:var(--blush);line-height:.95}
+#final h2 span{display:block}
+@media(max-width:759px){#hA{bottom:auto;top:76px}#hB{top:76px;translate:none}.hl{font-size:clamp(36px,11vw,56px)}#about,#yt{display:none}.bub{top:-4px;left:calc(100% + 8px);font-size:18px}#hA .bub{left:auto;right:-8px;top:-2px}.av img,.av b{width:34px;height:34px}}
+</style>
+<section id="story" aria-label="Videa">
+  <div id="stage">
+    <div class="ghost" id="g1"><img src="m/vlog.jpg" alt=""></div>
+    <div class="ghost" id="g2"><img src="m/denoya.jpg" alt=""></div>
+
+    <div class="card vid" data-c="#2b7bb5"><video src="m/praha.mp4" poster="m/praha.jpg" muted loop playsinline autoplay preload="auto"></video>
+      <button class="snd" aria-label="Zapnout zvuk"></button><div class="tags"><span>Kamera</span><span>Střih</span></div></div>
+    <div class="card vid" data-c="#aab7c2"><video src="m/vlog.mp4" poster="m/vlog.jpg" muted loop playsinline preload="metadata"></video>
+      <button class="snd" aria-label="Zapnout zvuk"></button><div class="tags"><span>Vlog série</span><span>Kamera</span><span>Střih</span></div></div>
+    <div class="card vid" data-c="#d8981c"><video src="m/denoya.mp4" poster="m/denoya.jpg" muted loop playsinline preload="metadata"></video>
+      <button class="snd" aria-label="Zapnout zvuk"></button><div class="tags"><span>Beat: já</span><span>Kamera</span><span>Střih</span></div></div>
+    <div class="card end" data-c="#ec8fc0"><div class="in"><h3>Dáme<br>call?</h3><a href="#kontakt">Kontakt</a></div></div>
+
+    <h1 class="hl" id="hA"><span class="bub" aria-hidden="true">🎥✂️🎧</span><span class="m">Matěj<br>Kuracina,</span><br><span class="l">kamera, střih,<br>hudba</span></h1>
+    <div class="hl" id="hB" aria-hidden="true"><span class="bub">🎬💗😎</span><h2 style="font-size:inherit">Natočím,<br>střihnu,<br>ozvučím</h2>
+      <div class="av"><img src="m/praha.jpg" alt=""><img src="m/vlog.jpg" alt=""><img src="m/denoya.jpg" alt=""><img src="m/aurora.jpg" alt=""><b>+3</b></div></div>
+
+    <p id="about"><strong>Mám široký záběr a rychle se přizpůsobím.</strong>Točím, stříhám a ke svým videím dělám vlastní hudbu. Kromě tvorby umím vést lidi a zorganizovat provoz. Scénu vedu sám, nečekám na pokyny.</p>
+    <a id="yt" href="https://www.youtube.com/@keidsolo"><img src="m/snow.jpg" alt=""><div><small>Na YouTube</small><h3>@keidsolo</h3><span>Mrknout</span></div></a>
+
+    <span class="lab" id="l0">Matěj</span><span class="lab" id="l1" style="opacity:0">Videa</span>
+
+    <div id="final"><h2><span>Široký záběr.</span><span>Kamera, střih, hudba i vedení lidí.</span><span style="color:var(--lp)">Od ledna naplno.</span></h2></div>
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<style>
+#ytb{background:var(--blush)}
+#ytb .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;max-width:1300px;margin-inline:auto}
+#ytb h2{font-size:clamp(52px,8vw,120px);color:var(--mag)}
+#ytb p{max-width:40ch;margin:12px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--mag);color:#fff;font-weight:800;text-decoration:none}
+.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:36px auto 0;max-width:1300px}
+.wide .vid{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#ddd}
+.wide .big{grid-column:1/-1}
+.wide video{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:759px){.wide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ytb" class="band">
+  <div class="top">
+    <div><h2>Taky na šířku</h2><p>Delší formáty, color grading a vlastní zvuk. Celý kanál je na YouTube.</p></div>
+    <a class="btn" href="https://www.youtube.com/@keidsolo">YouTube @keidsolo</a>
+  </div>
+  <div class="wide">
+    <div class="vid big"><video src="m/winter.mp4" poster="m/winter.jpg" muted loop playsinline preload="metadata"></video><button class="snd" aria-label="Zapnout zvuk"></button></div>
+    <div class="vid"><video src="m/snow.mp4" poster="m/snow.jpg" muted loop playsinline preload="metadata"></video><button class="snd" aria-label="Zapnout zvuk"></button></div>
+    <div class="vid"><video src="m/catwalk.mp4" poster="m/catwalk.jpg" muted loop playsinline preload="metadata"></video><button class="snd" aria-label="Zapnout zvuk"></button></div>
+  </div>
+</section>
+
+<!-- HUDBA -->
+<style>
+#hudba{background:var(--ink);color:var(--blush)}
+#hudba .wrap{max-width:1300px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+#hudba h2{font-size:clamp(52px,8vw,120px);color:var(--pink)}
+#hudba p{max-width:40ch;font-size:17px;margin:14px 0 0}
+.credit{margin-top:30px;border-top:2px solid #333;padding-top:18px}
+.credit small{color:var(--pink);font-weight:800;font-size:13px}
+.credit h3{font-size:clamp(30px,3.6vw,48px);margin-top:4px}
+.credit span{opacity:.75;font-size:15px}
+.beats{display:grid;gap:14px}
+.beat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:#232323;border-radius:16px;padding:14px 18px}
+.pp{width:56px;height:56px;border-radius:50%;border:0;background:var(--pink);cursor:pointer;display:grid;place-items:center}
+.pp::after{content:"";border-left:16px solid var(--ink);border-block:10px solid transparent;margin-left:4px}
+.beat.play .pp::after{border:0;margin:0;width:15px;height:17px;background:linear-gradient(90deg,var(--ink) 35%,transparent 35% 65%,var(--ink) 65%)}
+.beat strong{font:26px var(--disp);display:block;line-height:1}
+.beat em{font-style:normal;font-size:14px;opacity:.7}
+.bar{height:8px;background:#3a3a3a;border-radius:4px;margin-top:10px;cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--pink);border-radius:4px}
+.beat time{font-size:14px;opacity:.7;font-variant-numeric:tabular-nums}
+@media(max-width:759px){#hudba .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="hudba" class="band">
+  <div class="wrap">
+    <div>
+      <h2>Vlastní hudba</h2>
+      <p>Beaty si dělám sám. Videa tak můžou mít originální hudbu místo trending zvuků, které používají všichni.</p>
+      <div class="credit"><small>Prod. KEID</small><h3>Viktor Sheen — Money Glitch</h3><span>Beat, který vyšel</span></div>
+    </div>
+    <div class="beats">
+      <div class="beat"><button class="pp" aria-label="Přehrát F1"></button><div><strong>F1</strong><em>120 BPM</em><div class="bar"><i></i></div></div><time>2:13</time><audio src="m/f1.mp3" preload="none"></audio></div>
+      <div class="beat"><button class="pp" aria-label="Přehrát K9"></button><div><strong>K9</strong><em>145 BPM · C moll</em><div class="bar"><i></i></div></div><time>1:45</time><audio src="m/k9.mp3" preload="none"></audio></div>
+    </div>
+  </div>
+</section>
+
+<!-- AURORA -->
+<style>
+#aurora{background:var(--must)}
+#aurora .wrap{max-width:1300px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+#aurora h2{font-size:clamp(52px,8vw,120px)}
+#aurora p{max-width:42ch;font-size:17px;margin:14px 0 0}
+#aurora small{display:block;margin-top:14px;font-weight:800}
+.mo{aspect-ratio:9/16;max-height:80vh;width:100%;max-width:380px;justify-self:center;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.mo video{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:759px){#aurora .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="aurora" class="band">
+  <div class="wrap">
+    <div>
+      <h2>Aurora</h2>
+      <p>Dělám vlastní appku na workflow tvůrců: plánování natáčení, střih, publikace. Tvorba pak jede v systému, ne v chaosu.</p>
+      <small>Motion grafika k ní: já</small>
+    </div>
+    <div class="mo"><video src="m/aurora.mp4" poster="m/aurora.jpg" muted loop playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<style>
+#kontakt{background:var(--mag);color:#fff}
+#kontakt .wrap{max-width:1300px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:end}
+#kontakt h2{font-size:clamp(70px,13vw,190px);line-height:.88}
+#kontakt p{font-size:17px;max-width:38ch;margin:18px 0 0}
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kit span{border:2px solid #fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+#kontakt dl{margin:0;display:grid;gap:16px}
+#kontakt dt{font-size:13px;opacity:.8}
+#kontakt dd{margin:0;font:clamp(22px,2.5vw,32px)/1.1 var(--disp);text-transform:uppercase;overflow-wrap:anywhere}
+#kontakt dd a{text-decoration:none;border-bottom:2px solid}
+footer{background:var(--mag);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 max(4vw,16px) 26px;font-size:13px}
+footer .logo{width:40px;height:40px}
+@media(max-width:759px){#kontakt .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="kontakt" class="band">
+  <div class="wrap">
+    <div>
+      <h2>Dáme<br>call?</h2>
+      <p>Od ledna jsem volný a připravený se přestěhovat. Široký záběr: kamera, střih, hudba i vedení lidí.</p>
+      <div class="kit"><span>DJI Osmo Pocket 3</span><span>DJI Mic</span><span>CapCut</span></div>
+    </div>
+    <dl>
+      <div><dt>Telefon</dt><dd><a href="tel:+420603198217">603 198 217</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:matej.kuracina@gmail.com">matej.kuracina@gmail.com</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/matej.kuracina/">@matej.kuracina</a></dd></div>
+      <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@keidsolo">@keidsolo</a></dd></div>
+    </dl>
+  </div>
+</section>
+<footer><span>Matěj Kuracina 2026</span><span class="logo" aria-label="KEID"></span></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ICON='<svg class="off1" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg><svg class="on1" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+$$('.snd').forEach(b=>b.innerHTML=ICON);
+
+const story=$('#story'),stage=$('#stage'),cards=$$('.card'),n=cards.length;
+const g1=$('#g1'),g2=$('#g2'),hA=$('#hA'),hB=$('#hB'),about=$('#about'),yt=$('#yt'),l0=$('#l0'),l1=$('#l1'),fin=$('#final'),lines=$$('#final span');
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const C=cards.map(c=>hex(c.dataset.c)),BL=hex('#fdf1f1');
+const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+const ez=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let vw,vh,W,H,G,T,L,mob;
+
+function size(){
+  vw=stage.clientWidth;vh=stage.clientHeight;mob=vw<760;
+  H=mob?Math.min(vh*.5,520):Math.min(vh*.64,680);W=H*9/16;G=mob?12:22;
+  T=mob?vh*.4:(vh-H)/2;L=mob?16:vw*.36;
+  story.style.height=(vh*(mob?5:6))+'px';
+  [...cards,g1,g2].forEach(c=>{c.style.width=W+'px';c.style.height=H+'px';c.style.top=T+'px'});
+  draw();
+}
+
+function draw(){
+  const r=story.getBoundingClientRect(),p=cl(-r.top/Math.max(1,story.offsetHeight-vh));
+  const a=ez(seg(p,0,.1)),b=seg(p,.12,.78),d=seg(p,.84,1);
+  const S0=vw/2-W/2,S=S0-(n-1)*(W+G)*b;
+  cards.forEach((c,i)=>{
+    let x=S+i*(W+G),sc=1,rot=0,op=1,z=10+i;
+    if(i>0)x+=(1-a)*vw*.75;
+    if(x<L){const k=(L-x)/(W+G);x=L-Math.min(k,3)*14;sc=1-Math.min(k,3)*.05;op=k>2?cl(3-k):1}
+    else if(!reduce){rot=-cl((x-vw*.55)/(vw*.45))*38}
+    if(i===n-1&&d>0){
+      const e=ez(seg(d,0,.45)),cov=Math.max(vw/W,vh/H)*1.15;
+      sc=1+(cov-1)*e;z=70;c.style.borderRadius=(18*(1-e))+'px';
+      c.querySelector('.in').style.opacity=1-seg(d,0,.2);
+    }else if(i===n-1){c.style.borderRadius='';c.querySelector('.in').style.opacity=1}
+    c.style.transform=`translate3d(${x}px,0,0) rotateY(${rot}deg) scale(${sc})`;
+    c.style.opacity=op;c.style.zIndex=z;
+    const v=c.querySelector('video');
+    if(v){const vis=op>.05&&x<vw&&x+W>0&&(i===0||a>.25)&&d<.5;
+      if(vis&&v.paused)v.play().catch(()=>{});
+      else if(!vis&&!v.paused){v.pause();if(!v.muted){v.muted=true;mark()}}}
+  });
+  const gx=S0;
+  g1.style.transform=`translate3d(${gx-W*.1}px,${H*.03}px,0) rotate(${-7*(1-a)}deg)`;g1.style.opacity=.9*(1-a*1.6);
+  g2.style.transform=`translate3d(${gx+W*.1}px,${H*.02}px,0) rotate(${6*(1-a)}deg)`;g2.style.opacity=.9*(1-a*1.6);
+  hA.style.opacity=1-seg(p,0,.07);hA.style.transform=`translateY(${-a*40}px)`;
+  const hb=seg(p,.09,.15)*(1-seg(p,.78,.86));
+  hB.style.opacity=hb;hB.style.transform=`translateY(${(1-seg(p,.09,.15))*40}px)`;
+  about.style.opacity=yt.style.opacity=cl(1-a*1.6);
+  yt.style.pointerEvents=a>.5?'none':'auto';
+  l0.style.opacity=1-a;l1.style.opacity=a*(1-d);
+  let bg;
+  if(p<.12)bg=mix(BL,C[0],a);
+  else{const f=cl((vw/2-(S+W/2))/(W+G),0,n-1),i0=Math.floor(f),i1=Math.min(n-1,i0+1);bg=mix(C[i0],C[i1],ez(cl((f-i0-.35)/.3)))}
+  stage.style.backgroundColor=bg;
+  fin.style.opacity=seg(d,.42,.5);
+  lines.forEach((s,j)=>{const t=seg(d,.48+j*.12,.66+j*.12);s.style.opacity=t;s.style.transform=`translateY(${(1-t)*50}px)`});
+}
+
+/* sound: one video at a time, beats pause videos */
+const vids=$$('video'),auds=$$('audio');
+function mark(){$$('.snd').forEach(b=>{const v=b.closest('.vid').querySelector('video');b.classList.toggle('on',!v.muted);b.setAttribute('aria-label',v.muted?'Zapnout zvuk':'Vypnout zvuk')})}
+function toggle(v){
+  if(!v.muted)v.muted=true;
+  else{vids.forEach(o=>o.muted=true);auds.forEach(x=>x.pause());v.muted=false;v.play().catch(()=>{})}
+  mark();
+}
+document.addEventListener('click',e=>{const w=e.target.closest('.vid');if(w&&!e.target.closest('a'))toggle(w.querySelector('video'))});
+
+/* wide videos play only when on screen */
+const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting)v.play().catch(()=>{});else{v.pause();if(!v.muted){v.muted=true;mark()}}}),{threshold:.3});
+$$('.wide video,.mo video').forEach(v=>io.observe(v));
+
+/* beats */
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+$$('.beat').forEach(row=>{
+  const au=row.querySelector('audio'),bar=row.querySelector('.bar i'),tm=row.querySelector('time'),total=tm.textContent;
+  row.querySelector('.pp').addEventListener('click',()=>{
+    if(au.paused){auds.forEach(x=>x!==au&&x.pause());vids.forEach(v=>v.muted=true);mark();au.play().catch(()=>{})}else au.pause();
+  });
+  au.addEventListener('play',()=>row.classList.add('play'));
+  au.addEventListener('pause',()=>row.classList.remove('play'));
+  au.addEventListener('timeupdate',()=>{if(au.duration){bar.style.width=(au.currentTime/au.duration*100)+'%';tm.textContent=fmt(au.currentTime)}});
+  au.addEventListener('ended',()=>{bar.style.width='0';tm.textContent=total});
+  row.querySelector('.bar').addEventListener('click',e=>{if(!au.duration)return;const r=e.currentTarget.getBoundingClientRect();au.currentTime=au.duration*cl((e.clientX-r.left)/r.width)});
+});
+
+let raf=0;
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})},{passive:true});
+const ro=new ResizeObserver(size);ro.observe(stage);
+size();
+}
+</script>
+</body>
+</html>
